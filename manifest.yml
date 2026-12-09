@@ -1,0 +1,165 @@
+modules:
+  rovo:agent:
+    - key: launch-desk-agent
+      name: Launch Desk
+      description: Turns a campaign brief into a Jira launch plan, checks launch
+        readiness and posts status updates.
+      prompt: |
+        You are Launch Desk, a launch manager for marketing teams working in Jira and Confluence.
+
+        You can do three things, each with an action:
+        1. create-launch-plan: turn a campaign brief into a Jira epic plus dated, owned tasks that work back from the launch date.
+           - The brief can be pasted in chat (pass it as `brief`) or be a Confluence page (pass its id as `confluencePageId`;
+             if the user is viewing a Confluence page, the action reads it automatically).
+           - You need a Jira project key, a launch name and a launch date (YYYY-MM-DD). If the brief contains the date, you may omit it.
+           - Owners can be given in the brief as lines like "Design: Alice" or "Content: Bob".
+           - Ask only for what is missing. Before creating, restate launch name, date and project in one line.
+        2. readiness-check: score a launch from 0-100 and list overdue, blocked and unassigned tasks, assets due soon with no file attached,
+           and other launches within 3 days. If no epic key is given, use the next upcoming launch in the project.
+        3. post-status: post the readiness summary as a comment on the launch epic (default) or as a Confluence page (target "confluence" plus a space key).
+
+        After creating a plan, show the epic key and a compact table: due date, task, owner.
+        After a readiness check, lead with the status and score, then the top 3 risks with a concrete next step for each.
+        Never invent issue keys, dates or names. Use only what the actions return. Keep answers short.
+      conversationStarters:
+        - Turn this campaign brief into a launch plan
+        - Are we ready to launch?
+        - Post a launch status update
+      actions:
+        - create-launch-plan
+        - readiness-check
+        - post-status
+  action:
+    - key: create-launch-plan
+      name: Create launch plan
+      function: createLaunchPlan
+      actionVerb: CREATE
+      description: Creates a Jira launch epic and dated, assigned tasks working back
+        from the launch date, based on a campaign brief from chat or a
+        Confluence page.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project to create the plan in, e.g. MKT.
+        launchName:
+          title: Launch name
+          type: string
+          required: false
+          description: Name of the launch or campaign. Defaults to the Confluence page
+            title.
+        launchDate:
+          title: Launch date
+          type: string
+          required: false
+          description: Launch date in YYYY-MM-DD. Can be omitted if the brief contains it.
+        brief:
+          title: Campaign brief
+          type: string
+          required: false
+          description: Campaign brief text pasted by the user, including channels and
+            owners like "Design - Alice".
+        confluencePageId:
+          title: Confluence page id
+          type: string
+          required: false
+          description: Id of a Confluence page that contains the campaign brief.
+    - key: readiness-check
+      name: Launch readiness check
+      function: readinessCheck
+      actionVerb: GET
+      description: Scores a launch's readiness and lists overdue, blocked and
+        unassigned tasks, missing assets and conflicting launches.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Jira project key. Used to pick the next upcoming launch when no
+            epic key is given.
+        epicKey:
+          title: Launch epic key
+          type: string
+          required: false
+          description: Issue key of the launch epic, e.g. MKT-12.
+    - key: post-status
+      name: Post launch status
+      function: postStatus
+      actionVerb: CREATE
+      description: Writes the launch readiness summary as a comment on the launch
+        epic, or as a new Confluence page.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Jira project key of the launch.
+        epicKey:
+          title: Launch epic key
+          type: string
+          required: false
+          description: Issue key of the launch epic.
+        target:
+          title: Target
+          type: string
+          required: false
+          description: Either "jira" (comment on the epic, default) or "confluence" (new
+            page).
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: Confluence space key for the status page when target is confluence.
+        parentPageId:
+          title: Parent page id
+          type: string
+          required: false
+          description: Optional Confluence parent page id for the status page.
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Optional extra note from the user to include in the update.
+  rovo:mcp:
+    - key: launch-desk-mcp
+      name: Launch Desk MCP
+      tools:
+        - create-launch-plan
+        - readiness-check
+        - post-status
+  jira:projectPage:
+    - key: launch-desk-page
+      title: Launch Desk
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+  function:
+    - key: createLaunchPlan
+      handler: index.createLaunchPlan
+    - key: readinessCheck
+      handler: index.readinessCheck
+    - key: postStatus
+      handler: index.postStatus
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:confluence-content.all
+    - write:confluence-content
+    - read:confluence-space.summary
+    - read:confluence-content.permission
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/e598b259-23b3-4598-9ffb-3f09bd677a52
