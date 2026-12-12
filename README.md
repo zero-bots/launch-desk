@@ -2,6 +2,8 @@
 
 Launch Desk turns a campaign brief into a dated Jira launch plan, keeps an eye on launch readiness, and writes status updates back to Jira or Confluence. It is a Forge app with:
 
+![Launch Desk](.github/preview.png)
+
 | Module | What it does |
 |---|---|
 | `rovo:agent` **Launch Desk** | Chat agent that plans launches, checks readiness and posts status |
