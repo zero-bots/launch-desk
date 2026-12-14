@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPlan, findDate, findOwners, assessReadiness, formatReport, stripHTML, addDays } from '../src/lib/plan.js';
+import { buildPlan, findDate, findOwners, assessReadiness, formatReport, stripHTML, addDays, upcomingLaunches } from '../src/lib/plan.js';
 
 test('findDate understands common formats', () => {
   assert.equal(findDate('Launch date: 2027-03-15.'), '2027-03-15');
@@ -80,4 +80,15 @@ test('healthy launch is on track', () => {
 
 test('stripHTML keeps line structure', () => {
   assert.equal(stripHTML('<h1>Brief</h1><p>Launch &amp; grow</p><ul><li>Design: A</li></ul>'), 'Brief\nLaunch & grow\nDesign: A');
+});
+
+test('upcomingLaunches keeps launches from today to 7 days ahead', () => {
+  const launches = [
+    { key: 'A', date: '2027-03-09' },
+    { key: 'B', date: '2027-03-10' },
+    { key: 'C', date: '2027-03-17' },
+    { key: 'D', date: '2027-03-18' },
+    { key: 'E', date: null },
+  ];
+  assert.deepEqual(upcomingLaunches(launches, '2027-03-10').map((l) => l.key), ['B', 'C']);
 });

@@ -4,8 +4,9 @@
 import { asUser, asApp, route } from '@forge/api';
 import { LABEL, toADF, toStorageHTML, stripHTML } from './lib/plan.js';
 
-async function call(product, path, opts = {}) {
-  const fetcher = (p, o) => (product === 'jira' ? asUser().requestJira(p, o) : asApp().requestConfluence(p, o));
+// app=true runs Jira calls as the app: needed by the scheduled trigger, which has no user.
+async function call(product, path, opts = {}, app = false) {
+  const fetcher = (p, o) => (product === 'jira' ? (app ? asApp() : asUser()).requestJira(p, o) : asApp().requestConfluence(p, o));
   const res = await fetcher(path, {
     ...opts,
     headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(opts.headers || {}) },
@@ -19,7 +20,7 @@ async function call(product, path, opts = {}) {
   return text ? JSON.parse(text) : {};
 }
 
-export const jira = (path, opts) => call('jira', path, opts);
+export const jira = (path, opts, app) => call('jira', path, opts, app);
 export const confluence = (path, opts) => call('confluence', path, opts);
 
 export async function getProject(projectKey) {
@@ -47,11 +48,11 @@ export async function createIssue(fields) {
   }
 }
 
-export async function search(jql, fields, max = 100) {
+export async function search(jql, fields, max = 100, app = false) {
   const r = await jira(route`/rest/api/3/search/jql`, {
     method: 'POST',
     body: JSON.stringify({ jql, fields, maxResults: max }),
-  });
+  }, app);
   return r.issues || [];
 }
 
@@ -75,14 +76,14 @@ export function simplify(i) {
   };
 }
 
-export async function launchEpics(projectKey) {
+export async function launchEpics(projectKey, app = false) {
   const scope = projectKey ? `project = "${projectKey.replace(/"/g, '')}" AND ` : '';
-  const epics = await search(`${scope}labels = "${LABEL}" AND labels = "ld-epic" ORDER BY duedate ASC`, ['summary', 'duedate', 'project'], 50);
+  const epics = await search(`${scope}labels = "${LABEL}" AND labels = "ld-epic" ORDER BY duedate ASC`, ['summary', 'duedate', 'project'], 50, app);
   return epics.map((e) => ({ key: e.key, name: e.fields.summary.replace(/^Launch: /, ''), date: e.fields.duedate, project: e.fields.project?.key }));
 }
 
-export async function epicIssues(epicKey) {
-  const issues = await search(`parent = ${epicKey} ORDER BY duedate ASC`, ISSUE_FIELDS, 100);
+export async function epicIssues(epicKey, app = false) {
+  const issues = await search(`parent = ${epicKey} ORDER BY duedate ASC`, ISSUE_FIELDS, 100, app);
   return issues.map(simplify);
 }
 
@@ -102,8 +103,8 @@ export async function pageText(pageId, accountId) {
   return { title: p.title, text: stripHTML(p.body?.storage?.value), spaceId: p.spaceId };
 }
 
-export async function addComment(issueKey, text) {
-  return jira(route`/rest/api/3/issue/${issueKey}/comment`, { method: 'POST', body: JSON.stringify({ body: toADF(text) }) });
+export async function addComment(issueKey, text, app = false) {
+  return jira(route`/rest/api/3/issue/${issueKey}/comment`, { method: 'POST', body: JSON.stringify({ body: toADF(text) }) }, app);
 }
 
 export async function createPage({ spaceKey, spaceId, parentId, title, text, accountId }) {

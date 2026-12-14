@@ -135,7 +135,14 @@ modules:
       resolver:
         function: resolver
       render: native
+  scheduledTrigger:
+    - key: daily-readiness-check
+      function: dailyReadiness
+      interval: day
   function:
+    - key: dailyReadiness
+      handler: index.dailyReadiness
+      timeoutSeconds: 300
     - key: createLaunchPlan
       handler: index.createLaunchPlan
     - key: readinessCheck

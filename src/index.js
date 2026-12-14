@@ -3,7 +3,7 @@ import ResolverModule from '@forge/resolver';
 // @forge/resolver is CommonJS; under "type": "module" the default import is the exports object.
 const Resolver = ResolverModule.default ?? ResolverModule;
 
-import { buildPlan, findDate, assessReadiness, formatReport, toISO, LABEL } from './lib/plan.js';
+import { buildPlan, findDate, assessReadiness, formatReport, toISO, upcomingLaunches, LABEL } from './lib/plan.js';
 import {
   getProject, findUser, createIssue, launchEpics, epicIssues, pageText, addComment, createPage, myAccountId,
 } from './atlassian.js';
@@ -129,6 +129,22 @@ export async function postStatus(payload, context) {
   } catch (e) {
     console.error(e);
     return fail(`Could not post status: ${e.message}`);
+  }
+}
+
+// ---- scheduled trigger: daily readiness check ------------------------------
+// Runs as the app (no user). Comments on launches in the next 7 days that are not "On track".
+// shortcut: Forge may rarely invoke a trigger twice, which would post a duplicate comment; dedupe by date if that shows up.
+export async function dailyReadiness() {
+  const today = toISO(Date.now());
+  const launches = await launchEpics(null, true);
+  for (const launch of upcomingLaunches(launches, today)) {
+    try {
+      const r = assessReadiness({ launch, issues: await epicIssues(launch.key, true), otherLaunches: launches, today });
+      if (r.status !== 'On track') await addComment(launch.key, `Launch Desk daily check (automatic)\n${formatReport(r)}`, true);
+    } catch (e) {
+      console.error(`Daily check failed for ${launch.key}`, e);
+    }
   }
 }
 

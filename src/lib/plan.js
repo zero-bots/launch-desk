@@ -145,6 +145,12 @@ export function assessReadiness({ launch, issues, otherLaunches = [], today = to
   };
 }
 
+// Launches dated from today up to `days` ahead: the daily trigger checks these.
+export function upcomingLaunches(launches, today = toISO(Date.now()), days = 7) {
+  const until = addDays(today, days);
+  return launches.filter((l) => l.date && l.date >= today && l.date <= until);
+}
+
 const list = (arr, f) => arr.map((x) => `  - ${f(x)}`).join('\n');
 
 export function formatReport(r) {
