@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Desk · Rovo agent for marketing launches</title>
+<meta name="description" content="Launch Desk is a Forge app and Rovo agent that turns a campaign brief into a dated Jira launch plan, scores launch readiness every day and posts status to Jira or Confluence. Runs on Atlassian.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Launch Desk · Rovo agent for marketing launches">
+<meta property="og:description" content="From campaign brief to a launch you can trust, in one Rovo chat. Atlassian Codegeist 2026 entry.">
+<meta property="og:image" content="https://raw.githubusercontent.com/zero-bots/launch-desk/main/.github/social-preview.png">
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // set theme before paint: saved choice, else the OS preference
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="assets/logo.svg" alt="" width="40" height="40" onerror="this.remove()">
+      <span>Launch Desk<small>by ZeroBots</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how">How it works</a><a href="#demo">Demo</a><a href="#trust">Security</a><a href="#mcp">MCP</a><a href="#try">Try it</a>
+    </nav>
+    <button class="toggle" id="theme" type="button" aria-label="Switch colour theme">Light theme</button>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Atlassian Codegeist 2026 · Apps for Business Teams · Best Agents (Rovo)</p>
+    <h1>From campaign brief to <span>a launch you can trust</span>, in one Rovo chat.</h1>
+    <p class="lead">Launch Desk is a Rovo agent for marketing teams. It turns a brief into a Jira epic with dated, owned tasks, scores how ready the launch is, posts status to Jira or Confluence, and re-checks every upcoming launch once a day. It is a Forge app that runs entirely on Atlassian.</p>
+    <div class="btns">
+      <a class="btn primary" href="#demo">Watch the demo</a>
+      <a class="btn" href="https://github.com/zero-bots/launch-desk">Source on GitHub</a>
+      <a class="btn" href="https://youtu.be/LpnofK-h_kQ">Video on YouTube</a>
+    </div>
+  </div>
+
+  <section id="facts" aria-label="Key facts">
+    <div class="grid">
+      <div class="card stat"><div class="v ok">3 actions</div><div class="k">plan, readiness check and post status, each a Rovo action and an MCP tool</div></div>
+      <div class="card stat"><div class="v ok">9 / 9 tests</div><div class="k"><code>npm test</code> on commit <code>5412bdf</code>, 17 Dec 2026, Node 26: 9 passed, 0 failed</div></div>
+      <div class="card stat"><div class="v ok">Daily</div><div class="k">scheduled readiness check of every launch due in the next 7 days</div></div>
+      <div class="card stat"><div class="v">0 egress</div><div class="k">no remote backend and no external storage; eligible for <b>Runs on Atlassian</b></div></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p class="sub">Rovo handles the conversation and asks only for what is missing. Dates, scoring and risk rules are plain, unit-tested code, so the language model never does the arithmetic.</p>
+    <div class="two">
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>1. Create launch plan</h3>
+          <p>Paste a brief in chat or point at a Confluence page. Launch Desk creates a Jira epic plus dated tasks worked back from the launch date. Channels in the brief (webinar, press, video, partners, paid ads, influencers, localization) add their own tasks. Lines like <code>Design: Alice</code> become assignees. If the launch is close, late tasks are pulled to today and the agent says so.</p>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>2. Readiness check</h3>
+          <p>Scores the launch from 0 to 100 and names every issue behind a lost point: overdue, blocked and unassigned tasks, assets due within 3 days with no file attached, and other launches within 3 days that compete for attention.</p>
+        </div>
+        <div class="card">
+          <h3>3. Post status</h3>
+          <p>Writes the readiness summary as a comment on the launch epic or as a new Confluence page, so stakeholders get updates where they already work. A Jira project page shows every launch with its timeline, progress, score and a "Post status" button.</p>
+        </div>
+      </div>
+      <div class="card">
+        <svg class="chart diagram" viewBox="0 0 360 560" role="img" aria-label="Flow: Rovo chat, an MCP client or the daily trigger call three Forge actions. Forge functions call Jira REST as the user and Confluence REST after a permission check. Data stays in Jira and Confluence.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--mute)"/></marker></defs>
+          <rect class="box" x="2" y="2" width="110" height="56" rx="10"/><text x="57" y="27" text-anchor="middle">Rovo chat</text><text class="m" x="57" y="45" text-anchor="middle">user asks</text>
+          <rect class="box" x="125" y="2" width="110" height="56" rx="10"/><text x="180" y="27" text-anchor="middle">MCP client</text><text class="m" x="180" y="45" text-anchor="middle">rovo:mcp</text>
+          <rect class="box" x="248" y="2" width="110" height="56" rx="10"/><text x="303" y="27" text-anchor="middle">Daily trigger</text><text class="m" x="303" y="45" text-anchor="middle">scheduledTrigger</text>
+          <path class="arrow" d="M57,58 L57,84 L150,100" marker-end="url(#ah)"/><path class="arrow" d="M180,58 L180,98" marker-end="url(#ah)"/><path class="arrow" d="M303,58 L303,84 L210,100" marker-end="url(#ah)"/>
+          <rect class="box hl" x="40" y="104" width="280" height="118" rx="12"/>
+          <text x="180" y="132" text-anchor="middle" style="font-weight:700">Launch Desk actions</text>
+          <text class="m" x="180" y="158" text-anchor="middle" style="font-family:'JetBrains Mono',monospace">create-launch-plan</text>
+          <text class="m" x="180" y="180" text-anchor="middle" style="font-family:'JetBrains Mono',monospace">readiness-check</text>
+          <text class="m" x="180" y="202" text-anchor="middle" style="font-family:'JetBrains Mono',monospace">post-status</text>
+          <path class="arrow" d="M180,222 L180,252" marker-end="url(#ah)"/>
+          <rect class="box" x="40" y="256" width="280" height="96" rx="12"/>
+          <text x="180" y="284" text-anchor="middle" style="font-weight:700">Forge functions</text>
+          <text class="m" x="180" y="306" text-anchor="middle">plan + score: pure, unit-tested module</text>
+          <text class="m" x="180" y="326" text-anchor="middle">Jira as the user; daily check as the app</text>
+          <path class="arrow" d="M120,352 L90,388" marker-end="url(#ah)"/><path class="arrow" d="M240,352 L270,388" marker-end="url(#ah)"/>
+          <rect class="box" x="2" y="392" width="170" height="96" rx="12"/>
+          <text x="87" y="420" text-anchor="middle" style="font-weight:700">Jira REST v3</text>
+          <text class="m" x="87" y="442" text-anchor="middle">epic, tasks, owners,</text><text class="m" x="87" y="460" text-anchor="middle">search, comments</text>
+          <rect class="box" x="188" y="392" width="170" height="96" rx="12"/>
+          <text x="273" y="420" text-anchor="middle" style="font-weight:700">Confluence REST v2</text>
+          <text class="m" x="273" y="442" text-anchor="middle">read brief, create</text><text class="m" x="273" y="460" text-anchor="middle">status page</text>
+          <text x="180" y="530" text-anchor="middle" fill="var(--accent)" style="fill:var(--accent);font-weight:600">No egress · data stays in Jira and Confluence</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3>The playbook behind a plan</h3>
+    <p class="sub">The 10 core tasks from <code>src/lib/plan.js</code>, in days relative to launch day. Asset tasks get the <code>ld-asset</code> label so the readiness check can look for attached files.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="num">Day</th><th>Task</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td class="num">T−21</td><td>Finalize positioning &amp; key messages</td><td>Product Marketing</td></tr>
+        <tr><td class="num">T−14</td><td>Draft launch blog post <span class="pill pos">asset</span></td><td>Content</td></tr>
+        <tr><td class="num">T−14</td><td>Design launch visuals &amp; social assets <span class="pill pos">asset</span></td><td>Design</td></tr>
+        <tr><td class="num">T−10</td><td>Update landing page <span class="pill pos">asset</span></td><td>Web</td></tr>
+        <tr><td class="num">T−7</td><td>Sales &amp; support enablement kit <span class="pill pos">asset</span></td><td>Enablement</td></tr>
+        <tr><td class="num">T−7</td><td>Draft announcement email <span class="pill pos">asset</span></td><td>Lifecycle</td></tr>
+        <tr><td class="num">T−5</td><td>Schedule social posts</td><td>Social</td></tr>
+        <tr><td class="num">T−2</td><td>Go / no-go review</td><td>Product Marketing</td></tr>
+        <tr><td class="num">T0</td><td>Launch day: publish &amp; announce</td><td>Product Marketing</td></tr>
+        <tr><td class="num">T+7</td><td>Post-launch results report</td><td>Analytics</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>How the readiness score is computed</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Start at 100, then subtract</th><th class="num">Each</th><th class="num">Max</th></tr></thead>
+      <tbody>
+        <tr><td>Overdue task</td><td class="num">10</td><td class="num">40</td></tr>
+        <tr><td>Blocked task (status, <code>blocked</code> label, Flagged, or open "is blocked by" link)</td><td class="num">10</td><td class="num">20</td></tr>
+        <tr><td>Unassigned task</td><td class="num">3</td><td class="num">15</td></tr>
+        <tr><td>Asset due within 3 days with no attachment</td><td class="num">5</td><td class="num">15</td></tr>
+        <tr><td>Other launch within ±3 days</td><td class="num">5</td><td class="num">10</td></tr>
+        <tr><td>Behind schedule in the last 21 days</td><td class="num" colspan="2">penalty</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">≥ 80 <span class="pill pos">On track</span> · ≥ 50 <span class="pill warn">At risk</span> · below 50 <span class="pill neg">Off track</span></p>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-h">
+    <h2 id="demo-h">Demo</h2>
+    <p class="sub">The submitted demo video (1 min 45 s), recorded on the demo site with the production app. The video loads from youtube-nocookie.com only after you press play.</p>
+    <div class="video">
+      <button class="play" type="button" data-yt="LpnofK-h_kQ" aria-label="Play the Launch Desk demo video" style="--poster:url(shots/plan-tasks.webp)">
+        <span class="tri" aria-hidden="true"></span>Play demo<small>loads YouTube (privacy-enhanced mode)</small>
+      </button>
+    </div>
+
+    <h3>Screens from the demo</h3>
+    <p class="sub">Frames taken from the demo video above, cropped to the app. The launches, dates and keys are demo data on our test site.</p>
+    <div class="two">
+      <figure class="shot light"><img src="shots/confirm.webp" width="605" height="720" alt="Rovo chat: the user asks Launch Desk to turn Confluence page 3735553 into a launch plan in project LAUNCH; Rovo shows a review card for the Create launch plan action with the project key and page id, and a Confirm button." loading="lazy"><figcaption>1. Ask in Rovo. The action shows what it will create and waits for you to confirm.</figcaption></figure>
+      <figure class="shot light"><img src="shots/plan-tasks.webp" width="795" height="487" alt="Jira epic child work items: 14 tasks from LAUNCH-30 to LAUNCH-43, such as Finalize positioning, Draft launch blog post, Set up webinar registration, Press release, Partner co-marketing kit, Set up paid campaigns, Go/no-go review and Post-launch results report." loading="lazy"><figcaption>2. The plan: one epic and 14 tasks, each with a role, owner and due date.</figcaption></figure>
+      <figure class="shot light"><img src="shots/readiness.webp" width="310" height="470" alt="Rovo answer: Status At risk, score 51 of 100, launch date 2026-12-20, 11 days left, progress 2 of 12 tasks done. Top 3 risks: overdue tasks, unassigned landing page task, missing asset files, each with a next step." loading="lazy"><figcaption>3. "Are we ready to launch?" Score 51/100, At risk, with the top risks and next steps.</figcaption></figure>
+      <figure class="shot light"><img src="shots/status-page.webp" width="585" height="310" alt="Rovo answer: Status page created in Confluence, with a link card to the page Launch status: Sales Kickoff 2027, which starts with the readiness summary." loading="lazy"><figcaption>4. Post status: a Confluence page with the readiness summary (or a comment on the epic).</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="daily" aria-labelledby="daily-h">
+    <h2 id="daily-h">Daily readiness check</h2>
+    <p class="sub">Launch Desk does not wait to be asked. A Forge <code>scheduledTrigger</code> (<code>interval: day</code>) runs <code>dailyReadiness</code> once a day.</p>
+    <div class="grid">
+      <div class="card"><h3>Finds</h3><p>Every launch epic (labels <code>launch-desk</code> + <code>ld-epic</code>) with a launch date from today to 7 days ahead.</p></div>
+      <div class="card"><h3>Scores</h3><p>Runs the same readiness check as the chat action, with the same rules and the same explainable score.</p></div>
+      <div class="card"><h3>Speaks up</h3><p>Comments on the epic of any launch that is not "On track", so the team hears about risk before go/no-go. There is no user in a scheduled run, so it reads and comments as the app.</p></div>
+    </div>
+  </section>
+
+  <section id="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">Runs on Atlassian, security and privacy</h2>
+    <p class="sub"><code>forge eligibility</code> reports the deployed production version as eligible for the <b>Runs on Atlassian</b> program.</p>
+    <div class="two">
+      <div class="card">
+        <h3>What the app does not have</h3>
+        <ul class="list">
+          <li>No egress: the manifest declares no external fetch.</li>
+          <li>No remote backend and no external storage.</li>
+          <li>No database of its own: launches are found by Jira labels, so Jira stays the source of truth.</li>
+        </ul>
+        <h3>Permissions</h3>
+        <ul class="list">
+          <li>Chat, MCP and project-page calls to Jira run with <code>api.asUser()</code>: users only see and change what their own Jira permissions allow.</li>
+          <li>Before reading a brief page or creating a status page, the app checks the user's own Confluence permission on that content.</li>
+          <li>Create and post actions are <code>CREATE</code> actions, so Rovo asks the user to confirm before anything is written.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Scopes</h3>
+        <p><code>read:jira-work</code> <code>write:jira-work</code> <code>read:jira-user</code> <code>read:confluence-content.all</code> <code>write:confluence-content</code> <code>read:confluence-space.summary</code> <code>read:confluence-content.permission</code> <code>read:page:confluence</code> <code>write:page:confluence</code> <code>read:space:confluence</code></p>
+        <h3>Policies</h3>
+        <p><a href="https://zerobots.network/launch-desk/privacy.html">Privacy policy</a> · <a href="https://zerobots.network/launch-desk/terms.html">Terms of use</a> · <a href="https://github.com/zero-bots/launch-desk/blob/main/LICENSE">MIT license</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mcp" aria-labelledby="mcp-h">
+    <h2 id="mcp-h">Use it from any MCP client</h2>
+    <p class="sub">The <code>rovo:mcp</code> module (Forge Preview) exposes <code>create-launch-plan</code>, <code>readiness-check</code> and <code>post-status</code> through Atlassian's MCP gateway.</p>
+    <ol class="steps">
+      <li>A site or org admin turns exposure on: Atlassian Administration → <b>Apps → Sites → your site → Connected apps</b> → Launch Desk → app details → turn on the tools.</li>
+      <li>In an MCP client that supports remote servers with OAuth, add the server URL:<br><code>https://mcp.atlassian.com/forge/e598b259-23b3-4598-9ffb-3f09bd677a52</code><br><span class="note">The UUID is the app id from <code>manifest.yml</code>; use your own if you register your own copy.</span></li>
+      <li>Sign in, pick the site, review the scopes and tools, and approve. The tools then run with your own Jira and Confluence permissions on that site.</li>
+    </ol>
+  </section>
+
+  <section id="tests" aria-labelledby="tests-h">
+    <h2 id="tests-h">Tests</h2>
+    <p class="sub">The planning and scoring logic is a pure module, tested with <code>node --test</code>. Output of <code>npm test</code> on 17 December 2026:</p>
+<pre><code>✔ findDate understands common formats
+✔ findOwners reads role lines
+✔ buildPlan works back from launch date and adds channel tasks from the brief
+✔ buildPlan compresses past-due tasks to today
+✔ buildPlan validates input
+✔ assessReadiness flags risks and scores them
+✔ healthy launch is on track
+✔ stripHTML keeps line structure
+✔ upcomingLaunches keeps launches from today to 7 days ahead
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0</code></pre>
+  </section>
+
+  <section id="try" aria-labelledby="try-h">
+    <h2 id="try-h">Try it</h2>
+    <div class="two">
+      <div class="card">
+        <h3>In Rovo</h3>
+        <ol class="steps">
+          <li>Install with the link from the Devpost submission (Jira and Confluence on the same site, Rovo enabled).</li>
+          <li>Open a Jira project with Epic and Task types, for example <code>LAUNCH</code>.</li>
+          <li>Rovo chat → <b>Agents</b> → <b>Launch Desk</b>: <i>Plan a launch in project LAUNCH called "Spring Promo", launch date 2027-03-15. Brief: we run a webinar, paid ads and a press release. Design: &lt;your name&gt;.</i></li>
+          <li>Ask <i>"Are we ready to launch?"</i>, then move a due date into the past or unassign a task and ask again.</li>
+          <li>Ask <i>"Post a status update"</i> (comment on the epic) or <i>"Post the status to Confluence space &lt;KEY&gt;"</i>.</li>
+          <li>Open the Jira project sidebar → <b>Launch Desk</b> for the timeline and score.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Deploy your own copy</h3>
+        <p class="note">Node.js 22 or 24, Forge CLI, and an Atlassian Cloud site with Jira, Confluence and Rovo.</p>
+<pre><code>git clone https://github.com/zero-bots/launch-desk
+cd launch-desk
+npm install
+npm test
+forge login
+forge register        # first time: your own app id
+forge deploy
+forge install --product jira
+forge install --product confluence</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built by the ZeroBots developer · <a href="mailto:contact@zerobots.network">contact@zerobots.network</a> ·
+    <a href="https://github.com/zero-bots/launch-desk">Source</a> (MIT) ·
+    <a href="https://zerobots.network/launch-desk/privacy.html">Privacy</a> ·
+    <a href="https://zerobots.network/launch-desk/terms.html">Terms</a>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
