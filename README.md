@@ -1,3 +1,5 @@
+<img src="docs/assets/logo-512.png" width="96" alt="Launch Desk logo">
+
 # Launch Desk — a Rovo agent for marketing launches
 
 Launch Desk turns a campaign brief into a dated Jira launch plan, keeps an eye on launch readiness, and writes status updates back to Jira or Confluence. It is a Forge app with:
